@@ -1,6 +1,46 @@
 # PenPal
 
-A desktop app for finding pen pals. You sign up, pick your interests, see suggested users and mutual friends, and send or accept friend requests.
+**Meet friends who share your interests.** PenPal is a desktop app that suggests friends based on shared interests, location and mutual friends.
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![PyQt5](https://img.shields.io/badge/PyQt5-desktop-41CD52?logo=qt&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-database-4479A1?logo=mysql&logoColor=white)
+
+![PenPal cover](docs/images/cover.jpg)
+
+## Demo video
+
+[![Watch the PenPal showcase on YouTube](docs/images/video-thumbnail.png)](https://youtu.be/cQ5a8Q8Z7P4)
+
+Click the thumbnail to watch the one-minute showcase on YouTube.
+
+## Features
+
+- Sign up and pick at least five interests
+- Friend suggestions that show why you matched: same city, shared interests and mutual friends
+- Send, accept and track friend requests, with notifications
+- Choose an avatar and update your account
+
+![Why this match](docs/images/feature-matching.jpg)
+
+### From sign up to new friends
+
+![User flow](docs/images/flow.jpg)
+
+### Screens
+
+![Main screens](docs/images/screens-grid.jpg)
+
+## Architecture
+
+![Desktop app, REST API and MySQL](docs/images/architecture.jpg)
+
+## Team
+
+PenPal is a team project: Niera, ProgramJakim, Ishan-ian12, mashumaru1666, CPCNarido and raquem-annierose.
+
+---
 
 ## Quick start
 
