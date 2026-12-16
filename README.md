@@ -2,6 +2,53 @@
 
 A desktop app for finding pen pals. You sign up, pick your interests, see suggested users and mutual friends, and send or accept friend requests.
 
+## Quick start
+
+All commands are for **Command Prompt (cmd)**, run inside the project folder (`PENPAL-main`).
+Before anything else, open the **XAMPP Control Panel** and **Start MySQL**.
+
+> **Is your XAMPP MySQL on port 3307?** (It is if another MySQL already uses 3306.)
+> Then run `set PENPAL_DB_PORT=3307` first, in the same cmd window, before running the app or the .exe.
+
+### First time only
+
+1. Import the database: see [Setup, step 2](#2-import-the-database).
+2. Create the virtual environment and install packages:
+   ```
+   python -m venv venv
+   venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+### Run the app
+
+```
+venv\Scripts\python.exe penpalmain.py
+```
+
+Log in with a sample account, e.g. `traveler_jay24` / `Journey@123`.
+
+### Build the .exe
+
+1. Install PyInstaller (once):
+   ```
+   venv\Scripts\python.exe -m pip install pyinstaller
+   ```
+2. Build:
+   ```
+   venv\Scripts\pyinstaller.exe penpalmain.spec
+   ```
+   The result is `dist\penpalmain.exe`. Build again any time you change the code.
+3. The .exe starts the REST API with your **system** Python, so install the packages there too (once):
+   ```
+   python -m pip install -r requirements.txt
+   ```
+4. Run it:
+   ```
+   dist\penpalmain.exe
+   ```
+
+`build\` and `dist\` are generated files and are ignored by git, so don't commit them.
+
 ## How it works
 
 PenPal has three parts that run on your computer:
@@ -218,14 +265,9 @@ In `C:\xampp\phpMyAdmin\config.inc.php`, set `$cfg['Servers'][$i]['AllowNoPasswo
 
 **The window is bigger than the screen**: the screens are designed at 1440×850. Lower Windows display scaling (Settings > Display > Scale) to 100%.
 
-## Building the .exe (optional)
+## Building the .exe
 
-```
-venv\Scripts\python.exe -m pip install pyinstaller
-venv\Scripts\pyinstaller.exe penpalmain.spec
-```
-
-The output goes to `dist/`. The .exe still needs MySQL running, and it starts the API with the system `python`, so that Python must have the packages from `requirements.txt`. `build/` and `dist/` are not tracked in git.
+See [Quick start > Build the .exe](#build-the-exe). The .exe still needs MySQL running. If it shows "server not running", check that MySQL is on, that `PENPAL_DB_PORT` is set if needed, and that the system Python has the packages (`python -m pip install -r requirements.txt`).
 
 ## Files not used by the app
 
