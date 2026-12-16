@@ -335,7 +335,7 @@ class Ui_ChangeProfile(object):
 
     def get_username_from_server(self):
         try:
-            response = requests.get("http://localhost:5000/get_username", params={"username": self.username})
+            response = requests.get("http://127.0.0.1:5000/get_username", params={"username": self.username})
             if response.status_code == 200:
                 return self.username
             else:

@@ -753,7 +753,7 @@ class Ui_AccountSettings(object):
     
     def get_username_from_server(self):
         try:
-            response = requests.get("http://localhost:5000/get_username", params={"username": self.username})
+            response = requests.get("http://127.0.0.1:5000/get_username", params={"username": self.username})
             if response.status_code == 200:
                 return self.username
             else:
@@ -764,7 +764,7 @@ class Ui_AccountSettings(object):
         
     def get_age_from_server(self):
         try:
-            response = requests.get("http://localhost:5000/get_user_age", params={"username": self.username})
+            response = requests.get("http://127.0.0.1:5000/get_user_age", params={"username": self.username})
             if response.status_code == 200:
                 return response.json().get("age", "Unknown Age")
             else:
@@ -775,7 +775,7 @@ class Ui_AccountSettings(object):
     
     def get_gender_from_server(self):
         try:
-            response = requests.get("http://localhost:5000/get_user_gender", params={"username": self.username})
+            response = requests.get("http://127.0.0.1:5000/get_user_gender", params={"username": self.username})
             if response.status_code == 200:
                 return response.json().get("gender", "Unknown Gender")
             else:
@@ -786,7 +786,7 @@ class Ui_AccountSettings(object):
         
     def get_location_from_server(self):
         try:
-            response = requests.get("http://localhost:5000/get_user_location", params={"username": self.username})
+            response = requests.get("http://127.0.0.1:5000/get_user_location", params={"username": self.username})
             if response.status_code == 200:
                 return response.json().get("location", "Unknown Location")
             else:
@@ -797,7 +797,7 @@ class Ui_AccountSettings(object):
         
     def get_social_link_from_server(self):
         try:
-            response = requests.get("http://localhost:5000/get_user_social_link", params={"username": self.username})
+            response = requests.get("http://127.0.0.1:5000/get_user_social_link", params={"username": self.username})
             if response.status_code == 200:
                 return response.json().get("social_link", "Unknown Social Link")
             else:
@@ -809,7 +809,7 @@ class Ui_AccountSettings(object):
     def update_social_link_in_server(self, new_social_link):
         try:
             print(f"Updating social link for user: {self.username} to {new_social_link}")
-            response = requests.post("http://localhost:5000/update_user_social_link", json={"username": self.username, "social_link": new_social_link})
+            response = requests.post("http://127.0.0.1:5000/update_user_social_link", json={"username": self.username, "social_link": new_social_link})
             if response.status_code == 200:
                 print("Social link updated successfully.")
             else:
@@ -834,7 +834,7 @@ class Ui_AccountSettings(object):
         
     def get_preferences_from_server(self):
         try:
-                response = requests.get("http://localhost:5000/get_user_interests", params={"username": self.username})
+                response = requests.get("http://127.0.0.1:5000/get_user_interests", params={"username": self.username})
                 if response.status_code == 200:
                         return response.json().get("interests", [])
                 else:
@@ -845,7 +845,7 @@ class Ui_AccountSettings(object):
         
     def get_email_from_server(self):
         try:
-                response = requests.get("http://localhost:5000/get_user_email", params={"username": self.username})
+                response = requests.get("http://127.0.0.1:5000/get_user_email", params={"username": self.username})
                 if response.status_code == 200:
                         return response.json().get("email", "Unknown Email")
                 else:
@@ -863,7 +863,7 @@ class Ui_AccountSettings(object):
             
     def delete_account_from_database(self):
         try:
-            response = requests.delete("http://localhost:5000/delete_account", json={"username": self.username})
+            response = requests.delete("http://127.0.0.1:5000/delete_account", json={"username": self.username})
             if response.status_code == 200:
                 print("Account deleted successfully")
                 QtWidgets.QMessageBox.information(self.AccountSettings, "Account Deleted", "Your account has been deleted.")
@@ -879,7 +879,7 @@ class Ui_AccountSettings(object):
     def update_email_in_server(self, new_email):
         try:
             print(f"Sending request to update email to: {new_email}")
-            response = requests.post("http://localhost:5000/update_user_email", json={"username": self.username, "email": new_email})
+            response = requests.post("http://127.0.0.1:5000/update_user_email", json={"username": self.username, "email": new_email})
             print(f"Response status code: {response.status_code}, Response text: {response.text}")
             if response.status_code == 200:
                 print("Email updated successfully.")

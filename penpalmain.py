@@ -762,7 +762,7 @@ class MainApp:
             return
 
         try:
-            response = requests.get('http://localhost:5000/get_one_user', params={
+            response = requests.get('http://127.0.0.1:5000/get_one_user', params={
                 'current_username': current_username,
                 'logged_in_username': self.logInUI.username,
                 'displayed_users': list(self.displayed_users)
@@ -776,7 +776,7 @@ class MainApp:
                     self.displayed_users.add(user['username'])
 
                  
-                    mutual_response = requests.get('http://localhost:5000/get_mutual_friends_count', params={
+                    mutual_response = requests.get('http://127.0.0.1:5000/get_mutual_friends_count', params={
                         'username': self.logInUI.username,
                         'other_user': user['username']
                     })
@@ -823,13 +823,13 @@ class MainApp:
     
     def highlight_common_interests(self, other_username):
         try:
-            response = requests.get('http://localhost:5000/get_user_interests', params={
+            response = requests.get('http://127.0.0.1:5000/get_user_interests', params={
                 'username': self.logInUI.username
             })
             if response.status_code == 200:
                 logged_in_user_interests = set(response.json().get('interests', []))
 
-                response = requests.get('http://localhost:5000/get_user_interests', params={
+                response = requests.get('http://127.0.0.1:5000/get_user_interests', params={
                     'username': other_username
                 })
                 if response.status_code == 200:
@@ -874,13 +874,13 @@ class MainApp:
     
     def highlight_location(self, other_username):
         try:
-            response = requests.get('http://localhost:5000/get_user_location', params={
+            response = requests.get('http://127.0.0.1:5000/get_user_location', params={
                 'username': self.logInUI.username
             })
             if response.status_code == 200:
                 logged_in_user_location = response.json().get('location', '')
 
-                response = requests.get('http://localhost:5000/get_user_location', params={
+                response = requests.get('http://127.0.0.1:5000/get_user_location', params={
                     'username': other_username
                 })
                 if response.status_code == 200:
