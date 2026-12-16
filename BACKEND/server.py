@@ -1,4 +1,4 @@
-#new
+import os
 from flask import Flask, request, jsonify, session
 from flask_session import Session
 import mysql.connector
@@ -11,18 +11,26 @@ app = Flask(__name__)
 logging.basicConfig(level=logging.DEBUG)
 
 # Session configuration
-app.config['SECRET_KEY'] = 'PenpalApp'
+app.config['SECRET_KEY'] = os.environ.get('PENPAL_SECRET_KEY', 'PenpalApp')
 app.config['SESSION_TYPE'] = 'filesystem'
 app.config['SESSION_PERMANENT'] = False  # Ensure sessions are not permanent
 Session(app)
 
-# MySQL database connection setup
-db_connection = mysql.connector.connect(
-    host="localhost",
-    user="root",  # Replace with your MySQL username
-    password="",  # Replace with your MySQL password
-    database="penpaldbaccount"
-)
+# MySQL database settings.
+# Defaults match a fresh XAMPP install (user root, no password, port 3306).
+# Override them with environment variables when your MySQL is set up differently,
+# e.g. in PowerShell:  $env:PENPAL_DB_PASSWORD = "yourpassword"
+DB_CONFIG = {
+    "host": os.environ.get("PENPAL_DB_HOST", "localhost"),
+    "port": int(os.environ.get("PENPAL_DB_PORT", "3306")),
+    "user": os.environ.get("PENPAL_DB_USER", "root"),
+    "password": os.environ.get("PENPAL_DB_PASSWORD", ""),
+    "database": os.environ.get("PENPAL_DB_NAME", "penpaldbaccount"),
+}
+
+# autocommit=True so every query sees the latest data
+# (otherwise this long-lived connection keeps reading an old snapshot).
+db_connection = mysql.connector.connect(**DB_CONFIG, autocommit=True)
 
 db_cursor = db_connection.cursor()
 
@@ -515,12 +523,7 @@ def delete_account():
 
 # Database connection
 def get_db_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="penpaldbaccount"
-    )
+    return mysql.connector.connect(**DB_CONFIG)
 
 @app.route('/update_user_social_link', methods=['POST'])
 def update_user_social_link():
@@ -627,4 +630,6 @@ def get_mutual_friends_count():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # use_reloader=False keeps it a single process, so closing the
+    # desktop app also stops the server (no leftover python on port 5000).
+    app.run(host="127.0.0.1", port=5000, debug=True, use_reloader=False)

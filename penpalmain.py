@@ -6,6 +6,8 @@ import requests
 import re
 from datetime import datetime
 import subprocess
+import time
+import atexit
 from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget, QDialog, QVBoxLayout, QLabel, QSizePolicy, QSpacerItem, QGraphicsOpacityEffect, QMessageBox, QListWidget, QMessageBox
 from PyQt5.QtGui import QPixmap, QFont
 from PyQt5.QtCore import Qt, QPropertyAnimation, QTimer
@@ -90,7 +92,8 @@ class SplashScreen(QDialog):
 class MainApp:
     def __init__(self):
       
-        self.app = QApplication(sys.argv)
+        # Reuse the QApplication created in __main__ (only one may exist).
+        self.app = QApplication.instance() or QApplication(sys.argv)
 
 
        
@@ -1374,15 +1377,47 @@ class MainApp:
             traceback.print_exc()
             sys.exit(1)
 
+SERVER_URL = 'http://127.0.0.1:5000'
+
+
 def start_server():
-    server_path = os.path.join(os.path.dirname(__file__), 'BACKEND', 'server.py')
-    subprocess.Popen(['python', server_path])
+    """Start BACKEND/server.py with the same Python (venv) that runs this app."""
+    server_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BACKEND', 'server.py')
+    # In the PyInstaller .exe, sys.executable is the .exe itself, so fall back
+    # to the system Python (it needs the packages from requirements.txt).
+    python = 'python' if getattr(sys, 'frozen', False) else sys.executable
+    return subprocess.Popen([python, server_path])
+
+
+def wait_for_server(process, timeout=15):
+    """Return True once the Flask server answers, False if it died or timed out."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if process.poll() is not None:  # server exited, usually a MySQL error
+            return False
+        try:
+            requests.get(f'{SERVER_URL}/sample', timeout=1)
+            return True
+        except requests.exceptions.RequestException:
+            time.sleep(0.5)
+    return False
+
 
 if __name__ == "__main__":
-    start_server()
+    server_process = start_server()
+    atexit.register(server_process.terminate)
     app = QApplication(sys.argv)
+    if not wait_for_server(server_process):
+        QMessageBox.critical(
+            None,
+            "PenPal - server not running",
+            "The backend server could not start.\n\n"
+            "Check that MySQL is running (XAMPP > MySQL > Start) and that the "
+            "'penpaldbaccount' database is imported.\n"
+            "See the terminal for the exact error, and README.md > Troubleshooting."
+        )
+        sys.exit(1)
     mainApp = MainApp()
-    mainApp.run()
     mainApp.run()
 
 

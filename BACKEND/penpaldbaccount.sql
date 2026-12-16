@@ -21,6 +21,9 @@ SET time_zone = "+00:00";
 -- Database: `penpaldbaccount`
 --
 
+CREATE DATABASE IF NOT EXISTS `penpaldbaccount` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `penpaldbaccount`;
+
 -- --------------------------------------------------------
 
 --

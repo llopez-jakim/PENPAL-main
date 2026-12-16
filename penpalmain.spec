@@ -4,16 +4,14 @@ block_cipher = None
 
 a = Analysis(
     ['penpalmain.py'],
-    pathex=['C:\\Users\\raque\\OneDrive\\Documents\\PENPAL\\PENPAL-main'],
+    pathex=['.'],
     binaries=[],
     datas=[
         ('resources', 'resources'),
         ('BACKEND', 'BACKEND'),
         ('FRONTEND', 'FRONTEND'),
-        ('README.txt', 'README.txt'),
-        ('requirements.txt', 'requirements.txt'),
-        ('credentials.bak', 'credentials.bak'),
-        ('credentials.dir', 'credentials.dir'),
+        ('README.md', '.'),
+        ('requirements.txt', '.'),
         # Add other necessary files and directories here
     ],
     hiddenimports=[
