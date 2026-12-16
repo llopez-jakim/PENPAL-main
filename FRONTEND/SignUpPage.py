@@ -9,13 +9,7 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
-from PyQt5.QtWidgets import QMessageBox, QMainWindow, QLabel
-import os, requests
-import re
-import sys
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'FRONTEND')))
-from InterestPage import Ui_Interest
-from TermsAndCondition import Ui_TermsAndCondition
+import os
 # Get the absolute path of the current directory
 current_directory = os.path.dirname(os.path.abspath(__file__))
 
@@ -409,8 +403,6 @@ class Ui_SignUp(object):
         self.SU_LocationLE.setText(location)
         self.SU_SocialLinkLE.setText(social_media_link)
         self.SU_EmailLE.setText(gmail)
-        self.error_message_label = QLabel() 
-        self.SU_ShowPasswordCB
 
         self.retranslateUi(SignUp)
         QtCore.QMetaObject.connectSlotsByName(SignUp)

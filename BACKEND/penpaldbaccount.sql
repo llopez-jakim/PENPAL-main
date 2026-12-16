@@ -79,10 +79,11 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `age` int(11) NOT NULL,
   `location` varchar(100) DEFAULT NULL,
-  `gender` enum('Male','Female','Other') DEFAULT NULL,
+  `gender` enum('Male','Female','Other','Neutral') DEFAULT NULL,
   `password` varchar(255) NOT NULL,
   `social_media_link` varchar(255) DEFAULT NULL,
-  `gmail` varchar(255) DEFAULT NULL
+  `gmail` varchar(255) DEFAULT NULL,
+  `avatar` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

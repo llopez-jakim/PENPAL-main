@@ -8,7 +8,8 @@ a = Analysis(
     binaries=[],
     datas=[
         ('resources', 'resources'),
-        ('BACKEND', 'BACKEND'),
+        ('BACKEND', 'BACKEND'),   # the REST API runs from these files
+        ('shared', 'shared'),
         ('FRONTEND', 'FRONTEND'),
         ('README.md', '.'),
         ('requirements.txt', '.'),

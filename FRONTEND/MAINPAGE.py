@@ -13,11 +13,6 @@ from PyQt5.QtCore import Qt, QPropertyAnimation, QPoint, QRect
 from PyQt5 import QtCore, QtGui, QtWidgets
 import os
 import sys
-import requests
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'FRONTEND')))
-from HomePage import Ui_Homepage
-from AccountSettings import Ui_AccountSettings
 
 # Get the absolute path of the current directory (LogInPage.py)
 current_directory = os.path.dirname(os.path.abspath(__file__))
@@ -620,53 +615,6 @@ class Ui_Main_Page(object):
         self.MP_LeftArrow.setText(_translate("Main_Page", "SKIP"))
         self.MP_RightArrow.setText(_translate("Main_Page", "ADD"))
         
-
-    def toggle_button(self, button):
-        if button.isChecked():
-                button.setStyleSheet("color:rgb(255, 255, 255);\n"
-                                "font: 700 14pt \"Times New Roman\";\n"
-                                "border-color: rgb(229, 141, 118);\n"
-                                "border: 3px solid #FFFFFF;\n"
-                                "border-radius: 20px;\n"
-                                "background: green;\n"
-                                "")
-        else:
-                button.setStyleSheet("color:rgb(255, 255, 255);\n"
-                                "font: 700 14pt \"Times New Roman\";\n"
-                                "border-color: rgb(229, 141, 118);\n"
-                                "border: 3px solid #FFFFFF;\n"
-                                "border-radius: 20px;\n"
-                                "background: orange;\n"
-                                "")
-        #USERNAME DISPLAY
-        self.username = ""  # Set a default username
-        self.display_username()
-
-    def set_user_info(self, user_id, username):
-        self.user_id = user_id
-        self.username = username
-        self.display_username()
-    
-    def display_username(self):
-        username = self.get_username_from_server()
-        self.MP_UPusername.setText(username)
-       
-
-    def get_username_from_server(self):
-        try:
-            response = requests.get("http://127.0.0.1:5000/get_username", params={"username": self.username})
-            if response.status_code == 200:
-                return self.username
-            else:
-                return self.username
-        except requests.RequestException as e:
-            print(f"Error fetching username: {e}")
-            return "Unknown User"
-        
- 
- #RECOMMENDED USERS DISPLAY 
-  
-
 
 if __name__ == "__main__":
     import sys

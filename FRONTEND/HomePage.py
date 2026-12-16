@@ -186,7 +186,8 @@ class Ui_Homepage(object):
 
         # Create the buttons that will appear with animations outside the scroll area
         self.buttons = []
-        button_labels = ["Page 1", "Page 2", "Page 3", "Page 4", "Page 5"]
+        # Quick links; app/pages/public.py decides where each one goes.
+        button_labels = ["Log In", "Sign Up", "About", "Contact", "Privacy"]
         button_colors = ["#4CAF50", "#008CBA", "#f44336", "#FFC107", "#9C27B0"]
         for i, label in enumerate(button_labels):
             button = QPushButton(label, Homepage)
@@ -196,7 +197,7 @@ class Ui_Homepage(object):
                 border: none;
                 color: white;
                 text-align: center;
-                font-size: 15px;
+                font-size: 10px;
                 border-radius: 25px;
             """)
             button.hide()
@@ -207,13 +208,6 @@ class Ui_Homepage(object):
 
         # Connect the circle button to the method to show/hide buttons with animations
         self.circle_button.clicked.connect(self.toggle_buttons)
-
-        # Connect the buttons to their respective methods for redirection
-        self.buttons[0].clicked.connect(lambda: self.open_page("Page 1"))
-        self.buttons[1].clicked.connect(lambda: self.open_page("Page 2"))
-        self.buttons[2].clicked.connect(lambda: self.open_page("Page 3"))
-        self.buttons[3].clicked.connect(lambda: self.open_page("Page 4"))
-        self.buttons[4].clicked.connect(lambda: self.open_page("Page 5"))
 
     def toggle_buttons(self):
         # Clear previous animations to prevent memory leaks
@@ -249,22 +243,3 @@ class Ui_Homepage(object):
 
         # Store the animation to prevent it from being garbage-collected
         self.animations.append(animation)
-
-    def open_page(self, page_name):
-        new_window = QDialog()
-        new_window.setWindowTitle(page_name)
-        new_window.setFixedSize(400, 300)
-        label = QLabel(f"Welcome to {page_name}", new_window)
-        label.setAlignment(Qt.AlignCenter)
-        layout = QVBoxLayout(new_window)
-        layout.addWidget(label)
-        new_window.exec_()
-
-    
-
-    def open_terms_conditions_page(self):
-        from TermsAndCondition import Ui_Dialog as Ui_TermsAndCondition
-        self.termsConditionsWindow = QDialog()
-        self.ui = Ui_TermsAndCondition()
-        self.ui.setupUi(self.termsConditionsWindow)
-        self.termsConditionsWindow.exec_()

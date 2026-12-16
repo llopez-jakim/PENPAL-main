@@ -12,9 +12,6 @@ import sys
 from PyQt5 import QtCore, QtGui, QtWidgets
 from PyQt5.QtWidgets import QMessageBox
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'FRONTEND')))
-from HomePage import Ui_Homepage
-from MAINPAGE import Ui_Main_Page
 
 # Get the absolute path of the current directory (LogInPage.py)
 current_directory = os.path.dirname(os.path.abspath(__file__))
