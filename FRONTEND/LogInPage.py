@@ -8,13 +8,6 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 from PyQt5.QtGui import QFont, QCursor
 from PyQt5.QtWidgets import QMessageBox, QMainWindow, QLineEdit, QCheckBox, QPushButton
 from PyQt5.QtCore import QRect, Qt
-from InterestPage import Ui_Interest
-from MAINPAGE import Ui_Main_Page  # Import Ui_Dialog from the appropriate module
-import requests
-import shelve
-from mysql.connector import errorcode
-from argon2 import PasswordHasher
-ph = PasswordHasher()  # Initialize Argon2 Password Hasher
 
 # Get the absolute path of the current directory (LogInPage.py)
 current_directory = os.path.dirname(os.path.abspath(__file__))
@@ -252,80 +245,12 @@ class Ui_LogIn(object):
             }
         """)
 
-        # Connect buttons
-        self.LI_LogInPB.clicked.connect(self.handle_login)
-       
-        
-        # Persistent windows
-        self.logInWindow = LogIn
-        self.signUpWindow = None  # Initialize later
-
-        # Load saved credentials
-        with shelve.open('credentials') as db:
-            self.LI_UsernameLE.setText(db.get('username', ''))
-            self.LI_PasswordLE.setText(db.get('password', ''))
-
     def toggle_password_visibility(self, state):
         if state == QtCore.Qt.Checked:
             self.LI_PasswordLE.setEchoMode(QLineEdit.Normal)
         else:
             self.LI_PasswordLE.setEchoMode(QLineEdit.Password)
             
-    def handle_login(self):
-        username = self.LI_UsernameLE.text()
-        password = self.LI_PasswordLE.text()
-
-        data = {'username': username, 'password': password}
-
-        try:
-            response = requests.post('http://127.0.0.1:5000/login', json=data)
-            
-            if response.status_code == 200:
-                response_data = response.json()
-                if "Welcome back" in response_data.get("message", ""):
-                    self.show_popup_message("Login Success", "Welcome back", username)
-                    
-                    # Store user ID and username
-                    self.user_id = response_data.get("user_id")
-                    self.username = response_data.get("username")
-
-                     
-                    # Reset displayed_users list
-                    self.displayed_users = set()
-                    
-                    self.openMainAppWindow()
-                else:
-                    self.show_error_message("Login failed", response_data.get("message", "Unknown error."))
-            else:
-                self.show_error_message("Login failed", "Invalid username or password.")
-        
-        except requests.exceptions.RequestException as e:
-            self.show_error_message("Login failed", f"An error occurred: {e}")
-
-    def show_error_message(self, title, message):
-        """Helper method to show error messages in a message box."""
-        msg = QMessageBox()
-        msg.setIcon(QMessageBox.Critical)
-        msg.setWindowTitle(title)
-        msg.setText(message)
-        msg.exec_()
-
-    def show_popup_message(self, title, message, username):
-        msg_box = QMessageBox()
-        msg_box.setWindowTitle(title)
-        msg_box.setText(f"{message}, {username}!")
-        msg_box.setIcon(QMessageBox.Information)
-        msg_box.exec_()
-   
-
-    def openMainAppWindow(self):
-        # Create a QWidget for the Homepage
-        self.mainAppWindow = QtWidgets.QWidget()   # Create a QWidget (not just the UI layout)
-        self.ui = Ui_Main_Page()  # Create the Ui_Homepage object
-        self.ui.setupUi(self.mainAppWindow)  # Set up the UI layout for the QWidget
-
-   
-
     def retranslateUi(self, LogIn):
         _translate = QtCore.QCoreApplication.translate
         LogIn.setWindowTitle(_translate("LogIn", "Log in"))

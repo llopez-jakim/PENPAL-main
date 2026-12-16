@@ -9,10 +9,8 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
-from PyQt5.QtWidgets import QMessageBox
 import os
 import sys
-import requests
 
 # Get the absolute path of the current directory
 current_directory = os.path.dirname(os.path.abspath(__file__))
@@ -23,12 +21,8 @@ Account_Settings_assets_folder = os.path.join(current_directory, '..', 'resource
 
 class Ui_AccountSettings(object):
     def setupUi(self, AccountSettings):
-        self.AccountSettings = AccountSettings  # Store the AccountSettings object
         AccountSettings.setObjectName("AccountSettings")
         AccountSettings.setFixedSize(1440, 850)
-        self.user_id = None
-        self.username = None
-        self.AccountSettings = None 
         
 #Header
         self.AS_Header = QtWidgets.QFrame(AccountSettings)
@@ -474,7 +468,6 @@ class Ui_AccountSettings(object):
         self.AS_SaveChangesPB.setStyleSheet("background-color: rgb(255, 187, 173);\n"
 "")
         self.AS_SaveChangesPB.setObjectName("AS_SaveChangesPB")
-        self.AS_SaveChangesPB.clicked.connect(self.save_changes)
         
 #Enter New Password Line Edit (Text Box)
         self.AS_EnterNewPassLE = QtWidgets.QLineEdit(AccountSettings)
@@ -525,8 +518,6 @@ class Ui_AccountSettings(object):
 "color: rgb(255, 255, 255);\n"
 "")
         self.AS_DeleteAccPB.setObjectName("AS_DeleteAccPB")
-         # Connect the button to delete_account method
-        self.AS_DeleteAccPB.clicked.connect(self.delete_account)
         
 #Edit Avatar Push Button
         self.AS_EditAvatarPB = QtWidgets.QPushButton(AccountSettings)
@@ -695,209 +686,6 @@ class Ui_AccountSettings(object):
         self.AS_Email.setText(_translate("AccountSettings", "Email:"))
         self.AS_EmailDisplay.setText(_translate("AccountSettings", "Email"))
 
-#INFORMATION DISPLAY
-        self.display_username()
-
-    def set_user_info(self, user_id, username, selected_interests=None):
-        self.user_id = user_id
-        self.username = username
-        if selected_interests is None:
-                self.selected_interests = self.get_preferences_from_server()
-        else:
-                self.selected_interests = selected_interests
-        self.display_username()
-        self.display_age()
-        self.display_gender()
-        self.display_location()
-        self.display_social_link()
-        self.display_email()
-        self.display_preferences()
-        
-        
-    def display_username(self):
-        username = self.get_username_from_server()
-        self.AS_Username.setText(username)
-        self.AS_Username2.setText(username)
-
-    def display_age(self):
-        age = self.get_age_from_server()
-        self.AS_AgeDisplay.setText(str(age))
-
-    def display_gender(self):
-        gender = self.get_gender_from_server()
-        self.AS_GenderDisplay.setText(gender)
-       
-    def display_location(self):
-        location = self.get_location_from_server()
-        self.AS_LocationDisplay.setText(location)
-
-    def display_social_link(self):
-        social_link = self.get_social_link_from_server()
-        self.AS_SocialLinkDisplay.setText(social_link)
-
-    def display_email(self):
-        email = self.get_email_from_server()
-        self.AS_EmailDisplay.setText(email)
-
-    def display_preferences(self):
-        preferences = self.selected_interests
-        preferences_count = len(preferences)
-        
-        self.AS_Preference1Display.setText(preferences[0] if preferences_count > 0 else "Preference1")
-        self.AS_Preference2Display.setText(preferences[1] if preferences_count > 1 else "Preference2")
-        self.AS_Preference3Display.setText(preferences[2] if preferences_count > 2 else "Preference3")
-        self.AS_Preference4Display.setText(preferences[3] if preferences_count > 3 else "Preference4")
-        self.AS_Preference5Display.setText(preferences[4] if preferences_count > 4 else "Preference5")
-                
-
-    
-    def get_username_from_server(self):
-        try:
-            response = requests.get("http://localhost:5000/get_username", params={"username": self.username})
-            if response.status_code == 200:
-                return self.username
-            else:
-                return self.username
-        except requests.RequestException as e:
-            print(f"Error fetching username: {e}")
-            return "Unknown User"
-        
-    def get_age_from_server(self):
-        try:
-            response = requests.get("http://localhost:5000/get_user_age", params={"username": self.username})
-            if response.status_code == 200:
-                return response.json().get("age", "Unknown Age")
-            else:
-                return "Unknown Age"
-        except requests.RequestException as e:
-            print(f"Error fetching age: {e}")
-            return "Unknown Age"
-    
-    def get_gender_from_server(self):
-        try:
-            response = requests.get("http://localhost:5000/get_user_gender", params={"username": self.username})
-            if response.status_code == 200:
-                return response.json().get("gender", "Unknown Gender")
-            else:
-                return "Unknown Gender"
-        except requests.RequestException as e:
-            print(f"Error fetching gender: {e}")
-            return "Unknown Gender"
-        
-    def get_location_from_server(self):
-        try:
-            response = requests.get("http://localhost:5000/get_user_location", params={"username": self.username})
-            if response.status_code == 200:
-                return response.json().get("location", "Unknown Location")
-            else:
-                return "Unknown Location"
-        except requests.RequestException as e:
-            print(f"Error fetching location: {e}")
-            return "Unknown Location"
-        
-    def get_social_link_from_server(self):
-        try:
-            response = requests.get("http://localhost:5000/get_user_social_link", params={"username": self.username})
-            if response.status_code == 200:
-                return response.json().get("social_link", "Unknown Social Link")
-            else:
-                return "Unknown Social Link"
-        except requests.RequestException as e:
-            print(f"Error fetching social link: {e}")
-            return "Unknown Social Link"  
-
-    def update_social_link_in_server(self, new_social_link):
-        try:
-            print(f"Updating social link for user: {self.username} to {new_social_link}")
-            response = requests.post("http://localhost:5000/update_user_social_link", json={"username": self.username, "social_link": new_social_link})
-            if response.status_code == 200:
-                print("Social link updated successfully.")
-            else:
-                print(f"Failed to update social link. Status code: {response.status_code}, Response: {response.text}")
-        except requests.RequestException as e:
-                print(f"Error updating social link: {e}")
-
-    def change_social_link(self, new_social_link, confirm_social_link):
-        if new_social_link == confirm_social_link:
-            self.update_social_link_in_server(new_social_link)
-            self.AS_SocialLinkDisplay.setText(new_social_link)
-        else:
-            print("Social links do not match. Please try again.")
-
-    def change_email(self, new_email, confirm_email):
-        if new_email == confirm_email:
-            self.update_email_in_server(new_email)
-            self.AS_EmailDisplay.setText(new_email)
-        else:
-            print("Emails do not match. Please try again.")
-
-        
-    def get_preferences_from_server(self):
-        try:
-                response = requests.get("http://localhost:5000/get_user_interests", params={"username": self.username})
-                if response.status_code == 200:
-                        return response.json().get("interests", [])
-                else:
-                        return []
-        except requests.RequestException as e:
-                print(f"Error fetching preferences: {e}")
-                return []
-        
-    def get_email_from_server(self):
-        try:
-                response = requests.get("http://localhost:5000/get_user_email", params={"username": self.username})
-                if response.status_code == 200:
-                        return response.json().get("email", "Unknown Email")
-                else:
-                        return "Unknown Email"
-        except requests.RequestException as e:
-                print(f"Error fetching email: {e}")
-                return "Unknown Email"
-        
-    def delete_account(self): #1
-        reply = QMessageBox.question(self.AccountSettings, 'Delete Account', 'Are you sure you want to delete your account?', QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
-        if reply == QMessageBox.Yes:
-            # Call the method to delete the account from the database
-            self.delete_account_from_database()
-
-            
-    def delete_account_from_database(self):
-        try:
-            response = requests.delete("http://localhost:5000/delete_account", json={"username": self.username})
-            if response.status_code == 200:
-                print("Account deleted successfully")
-                QtWidgets.QMessageBox.information(self.AccountSettings, "Account Deleted", "Your account has been deleted.")
-                self.go_to_home_page() 
-            else:
-                print("Failed to delete account")
-                QtWidgets.QMessageBox.warning(self.AccountSettings, "Error", "Failed to delete account.")
-        except Exception as e:
-            print(f"Error deleting account: {e}")
-            QtWidgets.QMessageBox.critical(self.AccountSettings, "Error", f"Error deleting account: {e}")
-
-
-    def update_email_in_server(self, new_email):
-        try:
-            print(f"Sending request to update email to: {new_email}")
-            response = requests.post("http://localhost:5000/update_user_email", json={"username": self.username, "email": new_email})
-            print(f"Response status code: {response.status_code}, Response text: {response.text}")
-            if response.status_code == 200:
-                print("Email updated successfully.")
-            else:
-                print(f"Failed to update email. Status code: {response.status_code}, Response: {response.text}")
-        except requests.RequestException as e:
-            print(f"Error updating email: {e}")
-
-    def save_changes(self):
-        new_social_link = self.AS_EnterNewSocialLinkLE.text()
-        confirm_social_link = self.AS_ConfirmNewSocialLinkLE.text()
-        self.change_social_link(new_social_link, confirm_social_link)
-        self.display_social_link()
-
-        new_email = self.AS_EnterNewEmLE.text()
-        confirm_email = self.AS_ConfirmNewEmLE_.text()
-        self.change_email(new_email, confirm_email)
-        self.display_email()
 
 if __name__ == "__main__":
     import sys

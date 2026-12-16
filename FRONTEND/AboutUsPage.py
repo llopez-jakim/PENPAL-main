@@ -144,16 +144,6 @@ class Ui_AboutUs(object):
         AboutUs.setLayout(main_layout)
 
 
-    def open_page(self, page_name):
-        new_window = QDialog()
-        new_window.setWindowTitle(page_name)
-        new_window.setFixedSize(400, 300)
-        label = QLabel(f"Welcome to {page_name}", new_window)
-        label.setAlignment(Qt.AlignCenter)
-        layout = QVBoxLayout(new_window)
-        layout.addWidget(label)
-        new_window.exec_()
-
 if __name__ == "__main__":
     import sys
 

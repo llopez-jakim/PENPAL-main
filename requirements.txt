@@ -1,10 +1,6 @@
 Flask
-bcrypt
+Flask-Session
 mysql-connector-python
-passlib
 argon2-cffi
 PyQt5
-requests
-networkx
-flask_session
 requests

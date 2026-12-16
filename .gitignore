@@ -1,8 +1,19 @@
-flask_session
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Runtime files (created when the app runs)
+flask_session/
 credentials.bak
 credentials.dat
-<<<<<<< HEAD
 credentials.dir
-=======
-credentials.dir
->>>>>>> annie
+
+# PyInstaller output (rebuild with: pyinstaller penpalmain.spec)
+build/
+dist/
+
+# Editor leftovers
+tempCodeRunnerFile.py
+.vscode/
